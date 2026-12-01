@@ -138,6 +138,12 @@
 .project-art { border-radius: 2px; }
 .project-card:nth-child(3n) .project-art { background-image: linear-gradient(135deg, #0d3b44 0%, #1b8996 100%); }
 
+/* Remove the decorative circular outlines from project card artwork. */
+.project-art::before,
+.project-art::after {
+  display: none !important;
+}
+
 .ticker { box-shadow: 0 8px 26px rgba(0,0,0,.28); }
 
 @keyframes hero-rise {
