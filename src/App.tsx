@@ -70,8 +70,7 @@ function App() {
 
         <section className="work-section section-wrap" id="work">
           <div className="section-heading">
-            <div><p className="eyebrow">02 / SOFTWARE & AI PROJECTS</p><h2>Things I’ve <em>made.</em></h2></div>
-            <p className="heading-aside">A few problems, ideas,<br />and experiments.</p>
+            <div><p className="eyebrow">02 / SOFTWARE & AI PROJECTS</p><h2>Things I Have <em>made.</em></h2></div>
           </div>
           <div className="project-list">
             {portfolio.projects.map((project) => (
@@ -106,12 +105,8 @@ function App() {
                   <p className="project-description">{project.description}</p>
                   <ul className="tag-list" aria-label="Technologies used">{project.stack.map((item) => <li key={item}>{item}</li>)}</ul>
                 </div>
-                {project.videoId ? (
-                  <a className="project-link" href={project.href} target="_blank" rel="noreferrer" aria-label={`${project.label}: ${project.name}`}><Arrow diagonal /></a>
-                ) : (
-                  <a className="project-card-overlay" href={project.href} target="_blank" rel="noreferrer" aria-label={`${project.label}: ${project.name}`}>
-                    <span className="project-link project-card-overlay-icon"><Arrow diagonal /></span>
-                  </a>
+                {project.videoId ? null : (
+                  <a className="project-card-overlay" href={project.href} target="_blank" rel="noreferrer" aria-label={`${project.label}: ${project.name}`} />
                 )}
               </article>
             ))}
@@ -119,15 +114,16 @@ function App() {
         </section>
 
         <section className="skills-band">
+
           <div className="section-wrap skills-inner">
-            <div><p className="eyebrow">03 / THE TOOLKIT</p><h2>What I bring<br /><em>to the table.</em></h2></div>
+            <div><p className="eyebrow">03 / THE TOOLS </p><h2>My <br /><em> Skills!</em></h2></div>
             <div className="skills-grid">{portfolio.skills.map((group) => <div className="skill-group" key={group.category}><h3>{group.category}</h3><ul>{group.items.map((skill) => <li key={skill}>{skill}</li>)}</ul></div>)}</div>
           </div>
         </section>
 
         <section className="experience-section section-wrap" id="experience">
           <div className="section-heading experience-heading">
-            <div><p className="eyebrow">04 / EXPERIENCE & EDUCATION</p><h2>Learning by <em>doing.</em></h2></div>
+            <div><p className="eyebrow">04 / EXPERIENCE & EDUCATION</p><h2>My most notable <em>experiences!</em></h2></div>
           </div>
           <div className="timeline">
             {portfolio.experience.map((item) => <article className="timeline-item" key={`${item.role}-${item.organization}`}><div className="timeline-period">{item.period}</div><div className="timeline-detail"><span className="timeline-dot" /><h3>{item.role}</h3><p className="organization">{item.organization}</p><p>{item.detail}</p></div></article>)}
@@ -138,14 +134,14 @@ function App() {
         <section className="contact-section" id="contact">
           <div className="section-wrap contact-inner">
             <p className="eyebrow">05 / NEXT UP</p>
-            <h2>Have something<br />good in <em>mind?</em></h2>
+            <h2>Lets<br />get in <em>contact!</em></h2>
             <p className="contact-copy">I’m always glad to meet thoughtful people and talk about interesting work. If you think there could be a fit, I’d love to hear from you.</p>
             <a className="button button-light" href={`mailto:${portfolio.email}`}>Say hello <Arrow diagonal /></a>
             <div className="contact-footer"><span>{portfolio.name} · {portfolio.role}</span><div className="social-links">{portfolio.links.github && <a href={portfolio.links.github} target="_blank" rel="noreferrer">GitHub <Arrow diagonal /></a>}<a href={portfolio.links.linkedin} target="_blank" rel="noreferrer">LinkedIn <Arrow diagonal /></a><a href={`tel:${portfolio.phone}`}>{portfolio.phone.replace('+1-', '+1 ')}</a></div></div>
           </div>
         </section>
       </main>
-      <footer className="site-footer section-wrap"><span>© {new Date().getFullYear()} {portfolio.name}</span><span>Designed with intention, built with curiosity.</span><a href="#home">Back to top ↑</a></footer>
+      <footer className="site-footer section-wrap"><span>© {new Date().getFullYear()} {portfolio.name}</span><span>Designed with passion and built with curiosity.</span><a href="#home">Back to top ↑</a></footer>
     </>
   )
 }
